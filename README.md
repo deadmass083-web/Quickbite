@@ -1,24 +1,24 @@
 # QuickBite
 
-A simple, mobile-friendly food ordering website. Customers can browse the menu, add items to a cart, enter their details, and send the order to the restaurant through WhatsApp.
+A mobile-friendly food ordering website hosted on GitHub Pages.
 
-## Files
-- `index.html` — page structure and order form
-- `style.css` — responsive design
-- `app.js` — menu, cart, and WhatsApp order message
+## Free reliability features
+- A Progressive Web App manifest and service worker cache the website shell after the first successful visit.
+- Cached pages can open offline, but sending an order still requires an internet connection.
+- Road distance uses the public OSRM demo routing service with a timeout and a manual-contact fallback. This free public service has no commercial uptime guarantee.
+- WhatsApp orders open as pre-filled messages; the customer must press Send. The stall must confirm availability, distance, delivery charges and payment.
 
-## Important setup before accepting orders
-1. Open `app.js` on GitHub and edit the `WHATSAPP_NUMBER` value.
-2. Enter the restaurant's WhatsApp number with country code and digits only. For an Indian number, use `91` followed by the ten-digit mobile number. Do not include `+`, spaces, or dashes.
-3. Check the menu array in `app.js`. The starter menu includes only Veg Burger (₹40) and Chowmein (₹30); update or add items and prices only after confirming them with the restaurant owner.
-4. Save the changes.
+## Owner setup required
+1. Set the official restaurant WhatsApp Business number in `app.js` as country code + number, digits only. The current number has intentionally been left blank because the previously configured number was not confirmed as the restaurant's business number.
+2. Confirm the menu and prices in the `menu` array in `app.js`.
+3. Test a complete order on a phone before public promotion.
 
-## Publish with GitHub Pages
-1. Open the repository's **Settings**.
-2. Find **Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select branch **main** and folder **/(root)**, then save.
-5. GitHub Pages will provide the website address after deployment finishes.
+## Delivery policy currently implemented
+- Minimum food subtotal: ₹100.
+- Up to 1 km: free delivery.
+- ₹400 or more and up to 7 km: free delivery.
+- Otherwise: ₹10 per road km; above 7 km, add ₹30.
+- Final delivery details must be confirmed by the stall.
 
-## Order flow
-The website does not collect online payments. It opens WhatsApp with a pre-filled order message so the restaurant can confirm availability, delivery, and payment directly with the customer.
+## Publish
+GitHub Pages: Settings → Pages → Deploy from a branch → main → /(root).
