@@ -80,7 +80,7 @@ document.querySelector("#order-form").addEventListener("submit",event=>{
   event.preventDefault();
   const message=document.querySelector("#form-message");
   if(!cart.size){message.textContent="Please add at least one item to your cart.";return;}
-  if(!/^\\d{10,15}$/.test(WHATSAPP_NUMBER)){message.textContent="The restaurant's WhatsApp number has not been added yet. Ask the owner to configure it.";return;}
+  if(!/^\d{10,15}$/.test(WHATSAPP_NUMBER)){message.textContent="The restaurant's WhatsApp number has not been added yet. Ask the owner to configure it.";return;}
   const data=new FormData(event.currentTarget);
   const distance=Number(data.get("distance"));
   const subtotal=[...cart.entries()].reduce((sum,[id,qty])=>sum+menu.find(item=>item.id===id).price*qty,0);
@@ -90,7 +90,7 @@ document.querySelector("#order-form").addEventListener("submit",event=>{
   const roundedCharge=Math.round(deliveryCharge*100)/100;
   const grandTotal=subtotal+roundedCharge;
   const lines=[...cart.entries()].map(([id,qty])=>{const item=menu.find(entry=>entry.id===id);return qty+" x "+item.name+" — "+money(item.price*qty);});
-  const text=["Hello QuickBite! I would like to place an order:","",...lines,"","Food subtotal: "+money(subtotal),"Road distance (estimated): "+distance.toFixed(2)+" km","Delivery charge: "+(roundedCharge===0?"FREE":money(roundedCharge)),"Estimated delivery time: 30–55 minutes","Total: "+money(grandTotal),"","Name: "+data.get("name"),"Customer phone: "+data.get("phone"),"Delivery address: "+data.get("address"),"Extra instructions: "+(data.get("note")||"None")].join("\\n");
+  const text=["Hello QuickBite! I would like to place an order:","",...lines,"","Food subtotal: "+money(subtotal),"Road distance (estimated): "+distance.toFixed(2)+" km","Delivery charge: "+(roundedCharge===0?"FREE":money(roundedCharge)),"Estimated delivery time: 30–55 minutes","Total: "+money(grandTotal),"","Name: "+data.get("name"),"Customer phone: "+data.get("phone"),"Delivery address: "+data.get("address"),"Extra instructions: "+(data.get("note")||"None")].join("\n");
   window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(text),"_blank","noopener,noreferrer");
 });
 renderMenu();
