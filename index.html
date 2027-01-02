@@ -48,6 +48,9 @@
           <input id="customer-phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="Enter your phone number" required>
           <label for="customer-address">Delivery address</label>
           <textarea id="customer-address" name="address" rows="3" placeholder="House number, street, area..." required></textarea>
+          <button class="add-button" id="location-button" type="button">📍 Calculate delivery distance</button>
+          <p id="distance-status" class="fine-print" role="status">Allow location access to calculate road distance from the stall.</p>
+          <input id="delivery-distance" name="distance" type="hidden" value="">
           <label for="order-note">Extra instructions (optional)</label>
           <textarea id="order-note" name="note" rows="2" placeholder="Any special request?"></textarea>
           <button class="primary-button full-button" type="submit">Order on WhatsApp ↗</button>
