@@ -42,9 +42,14 @@ document.querySelector("#order-form").addEventListener("submit",event=>{
   if(!cart.size){message.textContent="Please add at least one item to your cart.";return;}
   if(!/^\d{10,15}$/.test(WHATSAPP_NUMBER)){message.textContent="The restaurant's WhatsApp number has not been added yet. Ask the owner for the number, then add it in app.js.";return;}
   const data=new FormData(event.currentTarget);
-  const lines=[...cart.entries()].map(([id,qty])=>{const item=menu.find(entry=>entry.id===id);return `${qty} x ${item.name} — ${money(item.price*qty)}`;});
-  const total=[...cart.entries()].reduce((sum,[id,qty])=>sum+menu.find(item=>item.id===id).price*qty,0);
-  const text=["Hello QuickBite! I would like to place an order:","",...lines,"",`Total: ${money(total)}`,"",`Name: ${data.get("name")}`,`Customer phone: ${data.get("phone")}`,`Delivery address: ${data.get("address")}`,`Extra instructions: ${data.get("note")||"None"}`].join("\n");
+  const distance=Number(data.get("distance"));
+  const subtotal=[...cart.entries()].reduce((sum,[id,qty])=>sum+menu.find(item=>item.id===id).price*qty,0);
+  if(subtotal<100){message.textContent="Delivery orders require a minimum food order of ₹100.";return;}
+  if(!Number.isFinite(distance)||distance<=0){message.textContent="Please enter a valid delivery distance in km.";return;}
+  const deliveryCharge=(subtotal>=400 && distance<=7)?0:Math.round(distance*10);
+  const grandTotal=subtotal+deliveryCharge;
+  const lines=[...cart.entries()].map(([id,qty])=>{const item=menu.find(entry=>entry.id===id);return qty+" x "+item.name+" — "+money(item.price*qty);});
+  const text=["Hello QuickBite! I would like to place an order:","",...lines,"","Food subtotal: "+money(subtotal),"Delivery distance (customer estimate): "+distance+" km","Delivery charge: "+(deliveryCharge===0?"FREE":money(deliveryCharge)),"Estimated delivery time: 30 minutes","Total: "+money(grandTotal),"","Name: "+data.get("name"),"Customer phone: "+data.get("phone"),"Delivery address: "+data.get("address"),"Extra instructions: "+(data.get("note")||"None")].join("\n");
   window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(text),"_blank","noopener,noreferrer");
 });
 renderMenu();
