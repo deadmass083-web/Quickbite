@@ -1,5 +1,5 @@
 
-const WHATSAPP_NUMBER = ""; // Owner's WhatsApp number: 91XXXXXXXXXX
+const WHATSAPP_NUMBER = ""; // Owner's WhatsApp number: 919517538335
 
 const STALL_LAT = 27.0721910;
 const STALL_LON = 82.6507460;
