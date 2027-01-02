@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#111827">
   <meta name="description" content="Order fresh food from QuickBite.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="data:,">
   <title>QuickBite | Fresh food, quick order</title>
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
@@ -62,5 +64,6 @@
   </main>
 
   <footer><strong>QuickBite</strong><span>Fresh food, friendly service.</span></footer>
+  <script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {})); }</script>
 </body>
 </html>
