@@ -92,6 +92,6 @@ document.querySelector("#order-form").addEventListener("submit",event=>{
   const lines=[...cart.entries()].map(([id,qty])=>{const item=menu.find(entry=>entry.id===id);return qty+" x "+item.name+" — "+money(item.price*qty);});
   const text=["Hello QuickBite! I would like to place an order:","",...lines,"","Food subtotal: "+money(subtotal),"Road distance (estimated): "+distance.toFixed(2)+" km","Delivery charge: "+(roundedCharge===0?"FREE":money(roundedCharge)),"Estimated delivery time: 30–55 minutes","Total: "+money(grandTotal),"","Name: "+data.get("name"),"Customer phone: "+data.get("phone"),"Delivery address: "+data.get("address"),"Extra instructions: "+(data.get("note")||"None")].join("\\n");
   window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(text),"_blank","noopener,noreferrer");
-
+});
 renderMenu();
 renderCart();
