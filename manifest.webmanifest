@@ -1,0 +1,10 @@
+{
+  "name": "QuickBite Food Ordering",
+  "short_name": "QuickBite",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f8fb",
+  "theme_color": "#111827",
+  "description": "Order fresh food from QuickBite."
+}
