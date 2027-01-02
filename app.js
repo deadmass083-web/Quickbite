@@ -86,7 +86,7 @@ document.querySelector("#order-form").addEventListener("submit",event=>{
   const subtotal=[...cart.entries()].reduce((sum,[id,qty])=>sum+menu.find(item=>item.id===id).price*qty,0);
   if(subtotal<100){message.textContent="Delivery orders require a minimum food order of ₹100.";return;}
   if(!data.get("distance")||!Number.isFinite(distance)||distance<=0){message.textContent="Please calculate your road distance before placing a delivery order.";return;}
-  const deliveryCharge=(subtotal>=400 && distance<=7)?0:(distance*10+(distance>7?30:0));
+  const deliveryCharge=(distance<=1 || (subtotal>=400 && distance<=7))?0:(distance*10+(distance>7?30:0));
   const roundedCharge=Math.round(deliveryCharge*100)/100;
   const grandTotal=subtotal+roundedCharge;
   const lines=[...cart.entries()].map(([id,qty])=>{const item=menu.find(entry=>entry.id===id);return qty+" x "+item.name+" — "+money(item.price*qty);});
