@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="Order fresh food from QuickBite.">
+  <title>QuickBite | Fresh food, quick order</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="QuickBite home"><span class="brand-mark">Q</span> QuickBite</a>
+    <a class="cart-link" href="#your-cart">Your cart <span id="cart-count">0</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">GOOD FOOD. GOOD MOOD.</p>
+        <h1>Your favourites,<br><span>made fresh.</span></h1>
+        <p>Choose your food, add it to your cart, and send your order directly to us on WhatsApp.</p>
+        <a class="primary-button" href="#menu">Explore menu</a>
+      </div>
+      <div class="hero-art" aria-hidden="true"><span>🍔</span><span>🍜</span><span>🍚</span></div>
+    </section>
+
+    <section class="section" id="menu">
+      <div class="section-heading">
+        <div><p class="eyebrow">MADE FOR YOU</p><h2>Our menu</h2></div>
+        <p class="muted">Select an item to add it to your cart.</p>
+      </div>
+      <div id="menu-grid" class="menu-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="section order-section" id="your-cart">
+      <div class="section-heading"><div><p class="eyebrow">ALMOST THERE</p><h2>Your order</h2></div></div>
+      <div class="order-layout">
+        <div class="cart-panel">
+          <div id="cart-items"><p class="empty-cart">Your cart is empty. Add something tasty from the menu.</p></div>
+          <div class="total-row"><span>Total</span><strong id="cart-total">₹0</strong></div>
+        </div>
+        <form id="order-form" class="details-panel">
+          <label for="customer-name">Your name</label>
+          <input id="customer-name" name="name" autocomplete="name" placeholder="Enter your name" required>
+          <label for="customer-phone">Your phone number</label>
+          <input id="customer-phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="Enter your phone number" required>
+          <label for="customer-address">Delivery address</label>
+          <textarea id="customer-address" name="address" rows="3" placeholder="House number, street, area..." required></textarea>
+          <label for="order-note">Extra instructions (optional)</label>
+          <textarea id="order-note" name="note" rows="2" placeholder="Any special request?"></textarea>
+          <button class="primary-button full-button" type="submit">Order on WhatsApp ↗</button>
+          <p class="fine-print">Your order will be sent to the restaurant for confirmation. Payment and delivery details will be confirmed in WhatsApp.</p>
+          <p id="form-message" class="form-message" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer><strong>QuickBite</strong><span>Fresh food, friendly service.</span></footer>
+</body>
+</html>
