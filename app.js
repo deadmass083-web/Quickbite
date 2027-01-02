@@ -1,6 +1,6 @@
 // Add the restaurant's WhatsApp number here: country code + number, digits only.
 // Example for India: "919876543210" (do not include + or spaces).
-const WHATSAPP_NUMBER = "";
+const WHATSAPP_NUMBER = "919517538335";
 
 const menu = [
   {id:"veg-burger",name:"Veg Burger",price:40,emoji:"🍔",description:"A tasty veg burger."},
