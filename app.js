@@ -1,6 +1,6 @@
 // Add the restaurant's WhatsApp number here: country code + number, digits only.
 // Example for India: "919876543210" (do not include + or spaces).
-const WHATSAPP_NUMBER = "919517538335";
+const WHATSAPP_NUMBER = ""; // Owner: add the official restaurant WhatsApp Business number before accepting orders.
 
 // Fixed stall location (longitude, latitude are used by the routing service).
 const STALL_LAT = 27.0721910;
@@ -57,7 +57,10 @@ async function calculateRoadDistance(){
       const lat=position.coords.latitude;
       const lon=position.coords.longitude;
       const url=ROUTING_URL+STALL_LON+","+STALL_LAT+";"+lon+","+lat+"?overview=false";
-      const response=await fetch(url);
+      const controller=new AbortController();
+      const timeout=setTimeout(()=>controller.abort(),10000);
+      let response;
+      try { response=await fetch(url,{signal:controller.signal}); } finally { clearTimeout(timeout); }
       if(!response.ok) throw new Error("Routing service unavailable");
       const result=await response.json();
       if(result.code!=="Ok"||!result.routes?.length) throw new Error("No driving route found");
@@ -85,12 +88,12 @@ document.querySelector("#order-form").addEventListener("submit",event=>{
   const distance=Number(data.get("distance"));
   const subtotal=[...cart.entries()].reduce((sum,[id,qty])=>sum+menu.find(item=>item.id===id).price*qty,0);
   if(subtotal<100){message.textContent="Delivery orders require a minimum food order of ₹100.";return;}
-  if(!data.get("distance")||!Number.isFinite(distance)||distance<=0){message.textContent="Please calculate your road distance before placing a delivery order.";return;}
+  if(data.get("distance")===""||!Number.isFinite(distance)||distance<0){message.textContent="Please calculate your road distance before placing a delivery order.";return;}
   const deliveryCharge=(distance<=1 || (subtotal>=400 && distance<=7))?0:(distance*10+(distance>7?30:0));
   const roundedCharge=Math.round(deliveryCharge*100)/100;
   const grandTotal=subtotal+roundedCharge;
   const lines=[...cart.entries()].map(([id,qty])=>{const item=menu.find(entry=>entry.id===id);return qty+" x "+item.name+" — "+money(item.price*qty);});
-  const text=["Hello QuickBite! I would like to place an order:","",...lines,"","Food subtotal: "+money(subtotal),"Road distance (estimated): "+distance.toFixed(2)+" km","Delivery charge: "+(roundedCharge===0?"FREE":money(roundedCharge)),"Estimated delivery time: 30–55 minutes","Total: "+money(grandTotal),"","Name: "+data.get("name"),"Customer phone: "+data.get("phone"),"Delivery address: "+data.get("address"),"Extra instructions: "+(data.get("note")||"None")].join("\n");
+  const text=["Hello QuickBite! I would like to place an order:","Please confirm item availability, final delivery distance, charges and estimated arrival before preparing the order.","",...lines,"","Food subtotal: "+money(subtotal),"Road distance (estimated): "+distance.toFixed(2)+" km","Delivery charge: "+(roundedCharge===0?"FREE":money(roundedCharge)),"Estimated delivery time: 30–55 minutes","Total: "+money(grandTotal),"","Name: "+data.get("name"),"Customer phone: "+data.get("phone"),"Delivery address: "+data.get("address"),"Extra instructions: "+(data.get("note")||"None")].join("\n");
   window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(text),"_blank","noopener,noreferrer");
 });
 renderMenu();
